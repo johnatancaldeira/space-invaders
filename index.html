@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Space Invaders — Jogo de Nave</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(180deg, #050510 0%, #0b1035 60%, #1b1145 100%);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: #fff; padding: 16px;
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; letter-spacing: 1px; }
+  h1 span { color: #4ade80; }
+  p.sub { color: #a5b4fc; margin-bottom: 16px; font-size: 14px; }
+  #wrap {
+    position: relative;
+    width: min(960px, 100%);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6);
+  }
+  canvas { display: block; width: 100%; background: #050510; touch-action: none; }
+  .overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(0,0,0,.55);
+    text-align: center; padding: 16px;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h2 { font-size: 30px; margin-bottom: 8px; }
+  .overlay p { font-size: 16px; color: #e5e7eb; margin-bottom: 16px; }
+  .overlay .keys { font-size: 13px; color: #cbd5e1; margin-bottom: 20px; }
+  button {
+    background: #4ade80; color: #052e16; border: none;
+    font-size: 17px; font-weight: 700; padding: 12px 28px;
+    border-radius: 999px; cursor: pointer;
+  }
+  button:hover { background: #86efac; }
+  .hud {
+    display: flex; gap: 16px; margin-top: 14px; font-size: 14px; color: #cbd5e1;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .hud b { color: #fff; }
+  #fireBtn {
+    display: none; margin-top: 12px;
+    background: #f59e0b; color: #451a03;
+  }
+  @media (pointer: coarse) { #fireBtn { display: block; } }
+  footer { margin-top: 18px; font-size: 12px; color: #64748b; text-align: center; }
+  footer a { color: #93c5fd; text-decoration: none; }
+</style>
+</head>
+<body>
+  <h1>👾 Space <span>Invaders</span></h1>
+  <p class="sub">Defenda a Terra dos alienígenas — um clássico dos anos 80</p>
+
+  <div id="wrap">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <div id="startScreen" class="overlay">
+      <h2>Pronto para defender a Terra?</h2>
+      <p>Destrua todos os alienígenas antes que eles cheguem ao chão.</p>
+      <p class="keys">⌨️ <b>←</b> <b>→</b> ou <b>A</b> <b>D</b> movem a nave &nbsp;•&nbsp; <b>ESPAÇO</b> atira &nbsp;•&nbsp; 📱 arraste para mover e toque em ATIRAR</p>
+      <button id="startBtn">▶ Começar</button>
+    </div>
+
+    <div id="overScreen" class="overlay hidden">
+      <h2 id="overTitle">💥 Fim de jogo!</h2>
+      <p id="finalScore">Pontuação: 0</p>
+      <p id="newRecord" class="keys" style="color:#facc15;font-weight:700;"></p>
+      <button id="restartBtn">↻ Jogar de novo</button>
+    </div>
+  </div>
+
+  <button id="fireBtn">🔥 ATIRAR</button>
+
+  <div class="hud">
+    <span>Pontuação: <b id="score">0</b></span>
+    <span>Recorde: <b id="hi">0</b></span>
+    <span>Vidas: <b id="lives">❤️❤️❤️</b></span>
+    <span>Fase: <b id="level">1</b></span>
+    <span>Som: <b id="soundState">ligado</b> (tecla M)</span>
+  </div>
+
+  <footer>Feito por <a href="https://github.com/johnatancaldeira" target="_blank" rel="noopener">Johnatan Souza</a> • HTML + CSS + JavaScript puro</footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
